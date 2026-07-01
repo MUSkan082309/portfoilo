@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal — AI Lead Generation & Sales Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --bg-soft:#11151D;
+    --panel:#161B25;
+    --line:#232A38;
+    --text:#E8EAED;
+    --text-dim:#8B94A3;
+    --signal:#5EFFB3;
+    --amber:#FFB454;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--signal); color:#06120C;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,14,20,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:18px; display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 10px var(--signal); animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.4;}}
+  .nav-links{display:flex; gap:32px; font-size:14px; color:var(--text-dim);}
+  .nav-links a:hover{color:var(--signal);}
+  .nav-cta{
+    background:var(--signal); color:#06120C; padding:9px 18px; border-radius:6px;
+    font-weight:600; font-size:14px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 4px 16px rgba(94,255,179,0.3);}
+  @media(max-width:768px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:130px 0 60px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:-1; overflow:hidden;
+    background:
+      radial-gradient(ellipse 600px 400px at 80% 0%, rgba(94,255,179,0.08), transparent 60%),
+      radial-gradient(ellipse 500px 300px at 10% 30%, rgba(255,180,84,0.05), transparent 60%);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:13px; color:var(--signal);
+    display:flex; align-items:center; gap:10px; margin-bottom:24px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--signal);}
+  .hero h1{
+    font-size:clamp(38px,6vw,68px); line-height:1.05; max-width:820px; margin-bottom:24px;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lead{
+    font-size:19px; color:var(--text-dim); max-width:580px; margin-bottom:36px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:0;}
+  .btn-primary{
+    background:var(--signal); color:#06120C; padding:14px 26px; border-radius:6px;
+    font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease; border:none; cursor:pointer;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(94,255,179,0.25);}
+  .btn-secondary{
+    border:1px solid var(--line); color:var(--text); padding:14px 26px; border-radius:6px;
+    font-weight:500; font-size:15px; transition:border-color .15s ease, background .15s ease;
+  }
+  .btn-secondary:hover{border-color:var(--signal); background:rgba(94,255,179,0.04);}
+
+  /* ABOUT */
+  .about{padding:56px 0; border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:200px 1fr; gap:48px; align-items:center;}
+  .about-photo img{
+    width:200px; height:200px; object-fit:cover; border-radius:var(--radius);
+    border:1px solid var(--line); display:block;
+  }
+  .about-text h2{font-size:clamp(26px,4vw,34px); margin:10px 0 14px;}
+  .about-text p{color:var(--text-dim); font-size:16px; max-width:520px;}
+  @media(max-width:600px){
+    .about-grid{grid-template-columns:1fr; text-align:center;}
+    .about-photo img{margin:0 auto;}
+    .about-text p{margin:0 auto;}
+  }
+
+  /* SECTION shared */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:36px; max-width:620px;}
+  .section-num{font-family:'JetBrains Mono'; font-size:13px; color:var(--signal); margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(28px,4vw,40px); margin-bottom:14px;}
+  .section-head p{color:var(--text-dim); font-size:16px;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .service-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+    transition:border-color .2s ease, transform .2s ease; background:var(--panel);
+  }
+  .service-card:hover{border-color:var(--signal); transform:translateY(-3px);}
+  .service-card .num{font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim); margin-bottom:18px; display:block;}
+  .service-card h3{font-size:19px; margin-bottom:10px;}
+  .service-card p{color:var(--text-dim); font-size:14.5px;}
+  @media(max-width:900px){.services-grid{grid-template-columns:1fr;}}
+
+  /* CASE STUDY */
+  .case-study{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .case-card{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--bg); overflow:hidden;
+    margin-bottom:24px;
+  }
+  .case-card:last-child{margin-bottom:0;}
+  .case-top{padding:36px 36px 0; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;}
+  .case-top .case-tag{font-family:'JetBrains Mono'; font-size:12px; color:var(--signal); border:1px solid var(--signal); padding:4px 10px; border-radius:20px;}
+  .case-top h3{font-size:26px; max-width:480px;}
+  .case-body{padding:28px 36px 36px; display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .case-col h4{font-size:12px; font-family:'JetBrains Mono'; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;}
+  .case-col p{font-size:14.5px; color:var(--text-dim); margin-bottom:18px;}
+  .stack-pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .stack-pills span{font-family:'JetBrains Mono'; font-size:12px; background:var(--bg-soft); border:1px solid var(--line); padding:5px 11px; border-radius:6px; color:var(--text);}
+  @media(max-width:768px){.case-body{grid-template-columns:1fr;}}
+
+  /* PROCESS */
+  .process-list{border-top:1px solid var(--line);}
+  .process-item{
+    display:grid; grid-template-columns:80px 1fr 1fr; gap:24px; padding:18px 0;
+    border-bottom:1px solid var(--line); align-items:start;
+  }
+  .process-item .step{font-family:'JetBrains Mono'; color:var(--signal); font-size:14px;}
+  .process-item h3{font-size:18px;}
+  .process-item p{color:var(--text-dim); font-size:14.5px;}
+  @media(max-width:700px){.process-item{grid-template-columns:1fr;}}
+
+  /* CTA */
+  .cta-section{
+    background:var(--bg-soft); border-top:1px solid var(--line);
+    text-align:center; padding:80px 0;
+  }
+  .cta-section h2{font-size:clamp(28px,5vw,44px); max-width:640px; margin:0 auto 18px;}
+  .cta-section p{color:var(--text-dim); font-size:17px; max-width:480px; margin:0 auto 36px;}
+  .cta-buttons{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  .contact-form{max-width:480px; margin:48px auto 0; text-align:left;}
+  .contact-form label{display:block; font-size:13px; font-family:'JetBrains Mono'; color:var(--text-dim); margin-bottom:6px;}
+  .contact-form input, .contact-form textarea{
+    width:100%; background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    color:var(--text); padding:12px 14px; font-family:'Inter'; font-size:14px; margin-bottom:18px;
+    transition:border-color .15s ease;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{outline:none; border-color:var(--signal);}
+  .contact-form textarea{resize:vertical; min-height:100px;}
+
+  /* FOOTER */
+  footer{padding:40px 0; border-top:1px solid var(--line);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .mono{font-size:13px; color:var(--text-dim);}
+  .footer-links{display:flex; gap:24px; font-size:14px; color:var(--text-dim);}
+  .footer-links a:hover{color:var(--signal);}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>signal/ops</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow mono">FULL-STACK DEVELOPMENT • AI AUTOMATION • CUSTOM SOFTWARE</div>
+
+    <h1>
+      I build scalable <span class="accent">web applications</span>,
+      AI-powered tools, and automation systems.
+    </h1>
+
+    <p class="lead">
+      I help agencies, startups, and businesses deliver high-quality software solutions —
+      from modern web applications and dashboards to AI integrations, workflow automation,
+      and custom business tools.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Let's Work Together →</a>
+      <a href="#work" class="btn-secondary">View Projects</a>
+    </div>
+  </div>
+</header>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img src="profile.jpg" alt="Muskan Chauhan">
+    </div>
+    <div class="about-text reveal">
+      <span class="section-num">ABOUT ME</span>
+      <h2>Hi, I'm Muskan Chauhan.</h2>
+      <p>
+        Full-Stack Developer building web applications, AI-powered tools, and automation systems. I help agencies and startups deliver scalable solutions using React, Next.js, Node.js, databases, and AI integrations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">01 / SERVICES</span>
+      <h2>What I build</h2>
+      <p>Modern software solutions for agencies, startups, and businesses.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="num mono">01</span>
+        <h3>Full-Stack Development</h3>
+        <p>Scalable web applications built with React, Next.js, Node.js, and modern databases.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="num mono">02</span>
+        <h3>AI Integrations</h3>
+        <p>AI-powered features, chatbots, recommendations, and intelligent workflows.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="num mono">03</span>
+        <h3>Automation Solutions</h3>
+        <p>Custom automations that streamline workflows, operations, and repetitive tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">02 / FEATURED WORK</span>
+      <h2>Case studies</h2>
+      <p>Real projects I built and shipped.</p>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-top">
+        <h3>AutoNexa — AI-Powered Car Marketplace</h3>
+        <span class="case-tag">Full-Stack App · AI Integration</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h4>The Problem</h4>
+          <p>Car buyers struggle to find the right vehicle across thousands of listings, while dealerships lack tools to manage inventory and bookings efficiently in one place.</p>
+          <h4>The Approach</h4>
+          <p>Built a full-stack AI car marketplace with Gemini AI powering smart recommendations, Clerk for secure auth, Supabase as the database, and a complete dealership management system with test drive booking.</p>
+        </div>
+        <div class="case-col">
+          <h4>Tech Stack</h4>
+          <div class="stack-pills">
+            <span>Next.js 15</span><span>React</span><span>Gemini AI</span><span>Prisma</span><span>Supabase</span><span>Clerk</span><span>Tailwind CSS</span>
+          </div>
+          <br>
+          <h4>The Result</h4>
+          <p>A production-ready marketplace with AI-powered car recommendations, real-time listings, test drive booking, and a full dealership admin panel — deployed and live.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-top">
+        <h3>Flipkart &amp; Amazon Review Intelligence Scraper</h3>
+        <span class="case-tag">Data Pipeline · Market Intelligence</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h4>The Problem</h4>
+          <p>Brands selling on Amazon and Flipkart had no structured way to track customer sentiment or monitor competitor pricing — everything was checked manually, product by product.</p>
+          <h4>The Approach</h4>
+          <p>Built an automated scraping pipeline to extract product listings, reviews, ratings, and pricing across both marketplaces, then structured the raw data for analysis.</p>
+        </div>
+        <div class="case-col">
+          <h4>Tech Stack</h4>
+          <div class="stack-pills">
+            <span>Python</span><span>Selenium</span><span>Pandas</span>
+          </div>
+          <br>
+          <h4>The Result</h4>
+          <p>A reusable dataset pipeline that turned thousands of unstructured reviews into a structured base for sentiment and pricing analysis — the same architecture this niche's lead-gen pipelines are built on.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">03 / PROCESS</span>
+      <h2>How we'd work together</h2>
+      <p>A typical engagement, start to finish.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <span class="step mono">[1]</span>
+        <h3>Discovery call</h3>
+        <p>We talk through your sales process and where the friction is.</p>
+      </div>
+      <div class="process-item">
+        <span class="step mono">[2]</span>
+        <h3>Build &amp; deploy</h3>
+        <p>I design and ship the pipeline — sourcing, scoring, outreach — connected to your tools.</p>
+      </div>
+      <div class="process-item">
+        <span class="step mono">[3]</span>
+        <h3>Optimize</h3>
+        <p>We review results and refine targeting and messaging based on what's working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's automate your pipeline.</h2>
+    <p class="reveal">Tell me about your sales process — I'll tell you exactly what I'd automate first.</p>
+    <div class="cta-buttons reveal">
+      <a href="mailto:muskanchauhan.1103@gmail.com" class="btn-primary">Book a free strategy call →</a>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@company.com" required>
+      <label for="message">What do you want to automate?</label>
+      <textarea id="message" name="message" placeholder="Tell me a bit about your sales process..."></textarea>
+      <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Send message</button>
+      <p id="form-status" style="margin-top:14px; font-size:14px; text-align:center; display:none;"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">signal/ops © 2026</span>
+    <div class="footer-links">
+      <a href="mailto:muskanchauhan.1103@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Contact form via Formspree
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+    const res = await fetch('https://formspree.io/f/mqevyqaw', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    status.style.display = 'block';
+    if (res.ok) {
+      status.textContent = '✓ Message sent — I\'ll get back to you within 24 hours.';
+      status.style.color = 'var(--signal)';
+      form.reset();
+    } else {
+      status.textContent = '✗ Something went wrong. Email me directly at muskanchauhan.1103@gmail.com';
+      status.style.color = '#FF6B6B';
+    }
+    btn.textContent = 'Send message';
+    btn.disabled = false;
+  });
+</script>
+
+</body>
+</html>
+
+
+
+<!------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Muskan Chauhan — Full Stack Developer | AI & Automation Specialist</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B0E14;
+  --bg-soft:#11151D;
+  --panel:#161B25;
+  --line:#232A38;
+  --text:#E8EAED;
+  --text-dim:#8B94A3;
+  --signal:#5EFFB3;
+  --radius:10px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter;
+}
+
+a{text-decoration:none;color:inherit}
+
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+
+/* HERO */
+.hero{
+  padding:120px 0 60px;
+}
+
+.hero h1{
+  font-size:52px;
+  line-height:1.1;
+}
+
+.accent{color:var(--signal)}
+
+.hero p{
+  color:var(--text-dim);
+  margin-top:20px;
+  max-width:600px;
+  font-size:18px;
+}
+
+.cta{
+  margin-top:30px;
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.primary{
+  background:var(--signal);
+  color:#000;
+}
+
+.secondary{
+  border:1px solid var(--line);
+}
+
+/* SECTIONS */
+section{
+  padding:70px 0;
+  border-top:1px solid var(--line);
+}
+
+h2{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--panel);
+  padding:20px;
+  border-radius:10px;
+  border:1px solid var(--line);
+}
+
+/* CTA BOTTOM */
+.footer-cta{
+  text-align:center;
+  padding:80px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap hero">
+  <h1>
+    I build <span class="accent">AI-powered web apps</span> & automation systems that help businesses grow faster.
+  </h1>
+
+  <p>
+    I'm a Full Stack Developer specializing in React, Next.js, Node.js, and AI integrations.
+    I also build <b>automation workflows (lead gen, scraping, CRM automation, AI agents)</b> for agencies & startups.
+  </p>
+
+  <div class="cta">
+    <a class="btn primary" href="#contact">Hire Me for Freelance Work</a>
+    <a class="btn secondary" href="#projects">View Projects</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About Me</h2>
+    <p style="color:var(--text-dim);max-width:700px">
+      I help agencies and startups build scalable systems — not just websites.
+      My focus is on <b>automation, AI integrations, and backend systems</b> that reduce manual work and increase efficiency.
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured Projects</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>AutoNexa — AI Car Marketplace</h3>
+        <p>
+          Full-stack AI marketplace with smart recommendations, dealership dashboard,
+          booking system, and AI integration.
+        </p>
+        <p><b>Tech:</b> Next.js, Prisma, Clerk, Gemini AI</p>
+        <a href="https://ai-car-auto-nexa-git-main-muskan082309s-projects.vercel.app/" target="_blank">Live Project →</a>
+      </div>
+
+      <div class="card">
+        <h3>Automation Systems</h3>
+        <p>
+          Built scraping pipelines, lead generation systems, and workflow automations
+          for data extraction & business intelligence.
+        </p>
+        <p><b>Skills:</b> Python, Selenium, APIs, AI workflows</p>
+      </div>
+
+      <div class="card">
+        <h3>AI Integration Tools</h3>
+        <p>
+          Chatbots, AI assistants, and intelligent workflows for business automation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I can help you with</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Full Stack Development</h3>
+        <p>Web apps, dashboards, SaaS platforms</p>
+      </div>
+
+      <div class="card">
+        <h3>Automation for Agencies</h3>
+        <p>Lead scraping, CRM automation, AI workflows</p>
+      </div>
+
+      <div class="card">
+        <h3>AI Integrations</h3>
+        <p>Chatbots, recommendation systems, AI agents</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="footer-cta">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p style="color:var(--text-dim)">
+      Available for freelance projects, automation systems & AI integrations.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" href="mailto:muskanchauhan.1103@gmail.com">Email Me</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>--->
